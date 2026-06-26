@@ -168,10 +168,11 @@ function render(){
     <div class="today">今日：${today()}</div>
   </div>
   <div class="tabs">
-    ${[['attendance','📅 出勤'],['report','📊 結算'],['history','📁 歷史'],['site','🏗️ 施工'],['settings','⚙️ 設定']].map(([k,l])=>`<button class="tab${state.tab===k?' active':''}" onclick="setState({tab:'${k'})">${l}</button>`).join('')}
+    ${[['attendance','📅 出勤'],['report','📊 結算'],['history','📁 歷史'],['site','🏗️ 施工'],['settings','⚙️ 設定']].map(([k,l])=>`<button class="tab${state.tab===k?' active':''}">${l}</button>`).join('')}
   </div>
   <div class="content" id="tab-content"></div>`;
-  // fix onclick quotes
+  
+  // 修正點：完全交由這裡安全地綁定事件，避免 HTML 字串出錯
   app.querySelectorAll('.tab').forEach((btn,i)=>{
     const keys=['attendance','report','history','site','settings'];
     btn.onclick=()=>setState({tab:keys[i]});
@@ -342,8 +343,7 @@ function renderSite(tc){
         </div>
       </div>
       <div class="btn-row">
-        <button class="btn btn-primary" id="save-proj">儲存</button>
-        <button class="btn btn-secondary" id="cancel-proj">取消</button>
+        <button class="btn btn-primary" id="save-proj">儲存</button> <button class="btn btn-secondary" id="cancel-proj">取消</button>
       </div>
     </div>`;
     document.getElementById('proj-name').oninput=e=>state.newProject.name=e.target.value;
@@ -406,8 +406,7 @@ function renderSettings(tc){
           <input type="text" id="edit-name" value="${state.editEmp.name}"/>
           <div class="edit-row"><label>日薪 NT$</label><input type="number" id="edit-wage" value="${state.editEmp.dailyWage}"/></div>
           <div class="btn-row">
-            <button class="btn btn-primary" id="save-emp-${emp.id}">儲存</button>
-            <button class="btn btn-secondary" id="cancel-emp">取消</button>
+            <button class="btn btn-primary" id="save-emp-${emp.id}">儲存</button> <button class="btn btn-secondary" id="cancel-emp">取消</button>
           </div>
         </div>`;
       div.querySelector(`#save-emp-${emp.id}`).onclick=()=>{
